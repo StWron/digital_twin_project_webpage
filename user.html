@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>User Monitoring - Digital Twin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>checkAccess();</script> // 인자 없으면 로그인 여부만 체크
+    <div class="dashboard">
+        <header class="glass-panel" style="display:flex; align-items:center;">
+            <h2 class="text-green">🏭 LOGISTICS TWIN <small class="text-blue">VIEWER</small></h2>
+            <div style="margin-left:auto; display:flex; align-items:center; gap:20px;">
+                <span style="font-size:12px; color:#666;">Role: <strong class="text-blue">VIEWER</strong></span>
+                <button onclick="location.href='login.html'" style="background:none; border:none; color:#666; cursor:pointer; font-family:inherit;">LOGOUT</button>
+            </div>
+        </header>
+
+        <aside class="glass-panel neon-border-green sidebar-left">
+            <h3 style="margin-top:0; margin-bottom:15px;">Hardware Status</h3>
+            <div id="device-list" style="flex-grow:1; overflow-y:auto;">
+                </div>
+        </aside>
+
+        <main class="glass-panel neon-border-blue main-viewer" style="grid-row: 2 / 4;">
+            <div class="overlay-info">
+                MODE: <span class="text-green">AUTO</span><br>
+                PING: <span id="ping" class="text-blue">24ms</span>
+            </div>
+            
+            <div class="viewer-content">
+                <div style="font-size: 1.5rem; color: #444; font-weight: bold; margin-bottom: 10px;">
+                    [ VIDEO / UNITY STREAM AREA ]
+                </div>
+                <code style="color: var(--neon-blue); background: rgba(0,0,0,0.3); padding: 5px 10px; border-radius: 4px; font-size: 12px;">
+                    ws://your-server/stream
+                </code>
+                <p style="color: #555; margin-top: 20px; font-size: 13px;">View-only monitoring mode active</p>
+            </div>
+        </main>
+
+        <aside class="glass-panel sidebar-right">
+            <h3 style="margin-top:0">System Metrics</h3>
+            <div class="text-green" style="font-size:24px; margin-bottom:5px;">142 <small style="font-size:12px;">u/hr</small></div>
+            <p style="font-size:11px; color:#666; margin-bottom:20px;">Throughput (Real-time)</p>
+            
+            <hr style="border:0; border-top:1px solid #333; margin:20px 0;">
+            
+            <div class="text-blue" style="font-size:24px; margin-bottom:5px;">8</div>
+            <p style="font-size:11px; color:#666;">Active Tasks</p>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

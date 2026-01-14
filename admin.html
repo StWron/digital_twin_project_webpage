@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Control - Digital Twin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>checkAccess('ADMIN');</script>
+    <div class="dashboard">
+        <header class="glass-panel" style="display:flex; align-items:center;">
+            <h2 class="text-green">🏭 LOGISTICS TWIN <small class="text-blue">ADMIN</small></h2>
+            <div style="margin-left:auto; display:flex; align-items:center; gap:20px;">
+                <span style="font-size:12px; color:#666;">Role: <strong class="text-green">OPERATOR</strong></span>
+                <button onclick="location.href='login.html'" style="background:none; border:none; color:#666; cursor:pointer; font-family:inherit;">LOGOUT</button>
+            </div>
+        </header>
+
+        <aside class="glass-panel neon-border-green sidebar-left">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h3 style="margin:0">Hardware</h3>
+                <button onclick="toggleForm()" class="text-green" style="background:none; border:none; cursor:pointer; font-family:inherit; font-size:12px;">+ ADD DEVICE</button>
+            </div>
+
+            <div id="add-form" class="glass-panel" style="display:none; margin-bottom:15px; border-color:var(--neon-blue); padding:10px;">
+                <input type="text" id="new-name" placeholder="Device Name" class="input-dark">
+                <button onclick="addNewDevice()" class="btn-control" style="background:var(--neon-blue); color:#000; font-weight:bold;">CONFIRM</button>
+            </div>
+
+            <div id="device-list" style="flex-grow:1; overflow-y:auto;">
+                </div>
+        </aside>
+
+        <main class="glass-panel neon-border-blue main-viewer">
+            <div class="overlay-info">
+                MODE: <span class="text-green">AUTO</span><br>
+                PING: <span id="ping" class="text-blue">24ms</span>
+            </div>
+            <div class="viewer-content">
+                <h3 style="color:#333; font-size:1.5rem;">[ UNITY / YOLO STREAM ]</h3>
+            </div>
+        </main>
+
+        <section class="glass-panel control-panel" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px;">
+            <button class="btn-control" onclick="sendCommand('MOVE_TO_A')">MOVE TO A</button>
+            <button class="btn-control btn-danger" onclick="sendCommand('EMERGENCY_STOP')">EMERGENCY STOP</button>
+            <button class="btn-control" onclick="sendCommand('RESCAN_VISION')">RE-SCAN VISION</button>
+            <button class="btn-control" onclick="sendCommand('CALL_ADMIN')">CALL ADMIN</button>
+        </section>
+
+        <aside class="glass-panel sidebar-right">
+            <h3>System Metrics</h3>
+            <div class="text-green" style="font-size:24px;">142 <small style="font-size:12px;">u/hr</small></div>
+            <hr style="border:0; border-top:1px solid #333; margin:20px 0;">
+            <div class="text-blue" style="font-size:24px;">8</div>
+            <p style="font-size:11px; color:#666;">Active Tasks</p>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

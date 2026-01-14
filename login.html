@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Digital Twin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="display:flex; align-items:center; justify-content:center; height:100vh;">
+    <div class="glass-panel" style="width:350px; text-align:center; padding:40px;">
+        <h2 class="text-green">INDUSTRIAL ACCESS</h2>
+        <p style="color:#666; font-size:12px; margin-bottom:30px;">Digital Twin Logistics Control</p>
+        
+        <input type="text" id="login-id" placeholder="USERNAME" class="input-dark">
+        <input type="password" id="login-pw" placeholder="PASSWORD" class="input-dark">
+        
+        <button id="login-btn" onclick="handleLogin()" class="btn-control" style="border-color:var(--neon-green); color:var(--neon-green); margin-top:10px;">
+            SECURE LOGIN
+        </button>
+        
+        <p id="login-msg" style="color:var(--danger); font-size:11px; margin-top:15px; min-height:1em;"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
